@@ -10,28 +10,6 @@ Database	             MongoDB
 Container	             Docker
 Orchestration	         Kubernetes
 
-
-#📁 Project Structure
-.
-├── frontend/
-│   ├── app.py
-│   ├── templates/
-│   ├── requirements.txt
-│   └── Dockerfile
-│
-├── backend/
-│   ├── app.py
-│   ├── connections.py
-│   ├── requirements.txt
-│   └── Dockerfile
-│
-├── k8s/
-│   ├── frontend.yaml
-│   ├── backend.yaml
-│
-└── README.md
-
-
 #✨ Features
 ✅ User signup form
 ✅ Backend API integration
