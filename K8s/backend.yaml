@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signup-backend
+  namespace: signup
+spec:
+  selector:
+    matchLabels:
+      app: signup-backend
+  template:
+    metadata:
+      labels:
+        app: signup-backend
+    spec:
+      containers:
+      - name: signup-backend
+        image: docker.io/sahiljhaaa/signup-backend
+        ports:
+        - containerPort: 9000
+        env:
+        - name: MONGO_URI
+          valueFrom:
+            secretKeyRef:
+              name: mongo-secret
+              key: MONGO_URI
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: signup-backend
+  namespace: signup
+spec:
+  selector:
+    app: signup-backend
+  ports:
+  - port: 80
+    targetPort: 9000
